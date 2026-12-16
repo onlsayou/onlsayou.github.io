@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>OAuth 回调</title></head>
+<body style="font-family:system-ui;margin:2rem;line-height:1.6">
+<h1>OAuth 回调</h1>
+<p>下面是授权 code，复制后发给 Muse。code 只能用一次且很快过期。</p>
+<code id="code" style="word-break:break-all;background:#f2f2f2;padding:.75rem;display:block;border-radius:.5rem">（URL 里没有 code 参数）</code>
+<button id="copy" type="button" style="margin-top:1rem;padding:.6rem 1.2rem">复制 code</button>
+<script>
+var code = new URLSearchParams(location.search).get('code');
+if (code) document.getElementById('code').textContent = code;
+document.getElementById('copy').addEventListener('click', function(){ if(code) navigator.clipboard.writeText(code); });
+</script>
+</body></html>
